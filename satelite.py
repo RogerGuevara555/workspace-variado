@@ -28,14 +28,9 @@ def comprimir(imagen: list[list[int]]) -> list[list[int]]:
 
 def es_comprimible(imagen: list[list[int]]) -> bool:
     
-    N = len(imagen)  
-    mar_o_tierra: int = imagen[0][0]
-    for i in range(N):
-        for j in range(N):
-            if imagen[i][j] == mar_o_tierra: continue
-            else: 
-                return False
-    return True  # Comprueba si todos los píxeles son iguales 
+    N = len(imagen)  # Comprueba si todos los píxeles son iguales 
+    if sum(imagen[0]) in (0, N): return True
+    else: return False
 
 
 def dividir(imagen: list[list[int]], c: Cuadrante) -> list[list[int]]:
