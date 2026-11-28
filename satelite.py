@@ -36,8 +36,11 @@ def comprimir(imagen: list[list[int]], first=True):
 def es_comprimible(imagen: list[list[int]]) -> bool:
     
     N = len(imagen)  # Comprueba si todos los píxeles son iguales 
-    if sum(imagen[0]) in (0, N): return True
-    else:                        return False
+    mar_o_tierra = imagen[0][0]
+    for i in imagen:
+        if sum(i) in (0, N) and i[0]==mar_o_tierra: continue
+        else: return False
+    return True
 
 
 def dividir(imagen: list[list[int]], c: Cuadrante) -> list[list[int]]:
@@ -74,7 +77,7 @@ imagenes = [
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
-     [1,1,1,1,1,1,1,1],
+     [1,1,1,1,1,1,1,1], # 8x8
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1]],
@@ -83,7 +86,7 @@ imagenes = [
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
-     [1,1,0,1,1,1,1,1], # con un 0 suelto
+     [1,1,0,1,1,1,1,1], # 8x8 con un 0 suelto 
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1]],
@@ -93,11 +96,25 @@ imagenes = [
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,0,1],
      [1,1,1,1,1,1,1,1],
-     [1,1,1,1,1,1,1,1], # con un 0 suelto
+     [1,1,1,1,1,1,1,1], # 8x8 con un 0 suelto
      [1,1,1,1,1,1,1,1],
      [1,1,1,1,1,1,1,1]],
 ]
 
+twoXtwo = [ [[i,j],[k,l]] 
+           for i in range(2)
+           for j in range(2)
+           for k in range(2)
+           for l in range(2)
+           ]
+
 if __name__ == "__main__":
     for imagen in imagenes:
         print(contar_bloques(imagen))
+    iguales=0
+    desiguales=0
+    for imagen in twoXtwo:
+        if   contar_bloques(imagen) == 1: iguales    += 1
+        elif contar_bloques(imagen) == 4: desiguales += 1
+    
+    print(f"Hay {iguales} iguales (resultado == 1)\ny {desiguales} desiguales (resultado == 4)\nen total son {iguales+desiguales}")
